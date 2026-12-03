@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Breathe with Diana, поделитесь своим опытом</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{background:var(--bone);color:var(--umber);font-family:var(--sans);font-weight:400;
+      line-height:1.6;-webkit-font-smoothing:antialiased;padding:30px 18px 60px}
+    .card{background:#fff;border:1px solid var(--hairline);border-radius:20px;
+      box-shadow:0 22px 54px -34px rgba(91,70,54,.55);overflow:hidden;max-width:460px;margin:0 auto}
+    .top{height:7px;background:linear-gradient(90deg,var(--terracotta-deep),var(--umber))}
+    .inner{padding:30px 28px 34px}
+    .logo{display:block;width:188px;max-width:62%;height:auto;margin:0 0 20px}
+    .intro{font-family:var(--serif);font-size:var(--fs-xl);line-height:1.22;color:var(--umber);margin:0 0 8px;font-weight:500}
+    .sub{font-size:var(--fs-sm);color:var(--muted);margin:0 0 24px;line-height:1.5}
+
+    /* gate */
+    .gate-q{font-size:var(--fs-sm);color:var(--umber);background:rgba(212,162,76,.14);border:1px solid rgba(212,162,76,.32);
+      border-radius:12px;padding:15px 16px;margin:0 0 20px;line-height:1.5}
+    .gate-btn{display:block;width:100%;border-radius:999px;padding:15px;font-family:var(--sans);font-size:var(--fs-base);
+      font-weight:500;cursor:pointer;border:none;margin-bottom:11px;transition:background .15s,transform .05s}
+    .gate-btn:active{transform:translateY(1px)}
+    /* white label on base --terracotta measures ~3.25:1, fails WCAG AA (4.5:1) for text;
+       terracotta-deep clears ~5.7:1, so the fill moves there for this label/background combo */
+    .gate-btn.yes{background:var(--terracotta-deep);color:var(--bone)}
+    .gate-btn.yes:hover{background:#7A4A36}
+    .gate-btn.no{background:none;border:1px solid var(--umber);color:var(--umber)}
+    .gate-btn.no:hover{background:var(--umber);color:#fff}
+    .gate-fine{font-size:var(--fs-2xs);color:var(--muted);text-align:center;margin:12px 0 0;line-height:1.55}
+    /* terracotta TEXT on white card: needs the WCAG-safe deep variant */
+    .backlink{font-size:var(--fs-xs);color:var(--terracotta-deep);cursor:pointer;background:none;border:none;padding:0;
+      margin:0 0 18px;display:inline-flex;align-items:center;gap:5px;font-family:var(--sans)}
+    .backlink:hover{text-decoration:underline}
+
+    .q{margin:0 0 19px}
+    .q > label{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--umber);margin-bottom:7px}
+    .q .opt{font-weight:400;color:var(--muted);font-size:var(--fs-2xs)}
+    /* small white-on-fill label: base terracotta fails AA here too, same fix as the buttons */
+    .req{font-size:var(--fs-2xs);font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--bone);
+      background:var(--terracotta-deep);border-radius:999px;padding:2px 8px;margin-left:5px;vertical-align:middle}
+    input[type=text],input[type=email],input[type=number],textarea{
+      width:100%;border:1px solid var(--hairline);border-radius:9px;background:#FCFAF5;
+      padding:11px 13px;font-family:var(--sans);font-size:var(--fs-sm);color:var(--umber);outline:none;transition:border-color .15s,background .15s}
+    input:focus,textarea:focus{border-color:var(--terracotta);background:#fff}
+    input::placeholder,textarea::placeholder{color:rgba(91,70,54,.38)}
+    textarea{resize:vertical;min-height:84px}
+    input[type=number]{max-width:110px}
+
+    /* stars */
+    .stars{display:inline-flex;gap:4px;font-size:var(--fs-xl);line-height:1;cursor:pointer;user-select:none}
+    .stars span{color:rgba(91,70,54,.2);transition:color .1s}
+    .stars span.on{color:var(--terracotta-deep)}
+
+    .auth{background:rgba(201,123,90,.12);border:1px solid rgba(201,123,90,.32);border-radius:11px;
+      padding:12px 14px;font-size:var(--fs-xs);line-height:1.5;color:var(--umber);margin:4px 0 19px}
+
+    .upload{position:relative;border:1.5px dashed rgba(91,70,54,.28);border-radius:11px;padding:16px;
+      text-align:center;font-size:var(--fs-sm);color:var(--muted);background:#FCFAF5;cursor:pointer;transition:border-color .15s}
+    .upload:hover{border-color:var(--terracotta)}
+    .upload input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+    .upload.has{border-color:var(--sage);color:var(--umber)}
+    .or{font-size:var(--fs-2xs);color:var(--muted);text-align:center;margin:7px 0}
+
+    .optout{font-size:var(--fs-xs);color:var(--muted);margin-top:8px;display:flex;align-items:center;gap:7px;cursor:pointer}
+    .optout input{width:15px;height:15px;accent-color:var(--sage);flex-shrink:0}
+    .q.muted-off > label,.q.muted-off .upload,.q.muted-off input[type=text]{opacity:.42}
+
+    .appear{background:#FCFAF5;border:1px dashed var(--hairline);border-radius:9px;padding:10px 13px;
+      font-size:var(--fs-xs);color:var(--muted);margin:2px 0 18px}
+    .appear b{color:var(--umber);font-weight:600}
+
+    /* same AA fix as .gate-btn.yes: terracotta-deep fill for a white/bone label */
+    .send{margin-top:8px;width:100%;background:var(--terracotta-deep);color:var(--bone);border:none;cursor:pointer;
+      border-radius:999px;padding:15px;font-family:var(--sans);font-size:var(--fs-base);font-weight:500;letter-spacing:.01em;
+      transition:background .15s,transform .05s}
+    .send:hover{background:#7A4A36}
+    .send:active{transform:translateY(1px)}
+    .send:disabled{opacity:.6;cursor:default}
+    .err{color:var(--error);font-size:var(--fs-xs);margin-top:10px;text-align:center;min-height:16px}
+
+    .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+
+    .thanks{display:none;text-align:center;padding:18px 6px 8px}
+    .thanks .tlogo{width:56px;height:56px;margin:0 auto 16px;border-radius:50%;
+      background:rgba(138,140,110,.16);display:flex;align-items:center;justify-content:center;font-size:var(--fs-xl)}
+    .thanks h2{font-family:var(--serif);font-weight:500;font-size:var(--fs-xl);color:var(--umber);margin:0 0 10px}
+    .thanks p{font-size:var(--fs-sm);color:var(--muted);max-width:330px;margin:0 auto;line-height:1.55}
+    .privacy{font-size:var(--fs-2xs);color:var(--muted);text-align:center;margin:18px 0 0;line-height:1.5}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="top"></div>
+  <div class="inner">
+
+    <!-- compact brand lockup -->
+    <img class="logo" src="img/logo-site.svg" alt="Breathe with Diana">
+
+    <!-- honeypot: bots fill it, humans never see it -->
+    <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+
+    <!-- ===================== STEP 1 · the gate ===================== -->
+    <div id="gate">
+      <p class="intro">Спасибо за ваше доверие и за то, что дышали вместе со мной 🤎</p>
+      <p class="sub">Дыхательная практика изменила мою жизнь, и делиться этой работой стало моей миссией. Если эта сессия была для вас значимой или поддержала вас, я буду очень благодарна, если вы поделитесь несколькими словами о своём опыте. Сначала один короткий вопрос:</p>
+      <div class="gate-q">Были бы вы согласны, чтобы я поделилась вашими словами (вашим именем, фото, Instagram) на моём сайте и в Instagram?<br><span style="font-size:var(--fs-2xs);color:var(--muted)">Только то, что вы выберете здесь. Ваша почта и любые личные данные никогда никому не передаются.</span></div>
+      <p style="font-size:var(--fs-sm);color:var(--umber);line-height:1.55;margin:0 0 16px">Ваши слова помогают другим людям увереннее начать свой путь, а этой работе расти и тихо находить того, кому она сейчас нужна. Если вы чувствуете, что готовы поделиться, я буду бесконечно благодарна. 🤎</p>
+      <button type="button" class="gate-btn yes" id="goPublic">Да, с радостью поделюсь 🤎</button>
+      <button type="button" class="gate-btn no" id="goPrivate">Я бы предпочёл(а) оставить это только для вас</button>
+      <p class="gate-fine">В любом случае ваши слова приходят прямо ко мне. «Только для вас» значит, что их увижу только я, и они нигде не будут опубликованы.</p>
+    </div>
+
+    <!-- ===================== PUBLIC path ===================== -->
+    <form id="publicForm" style="display:none" novalidate>
+      <button type="button" class="backlink" data-back>← назад</button>
+      <p class="sub" style="margin-top:-4px">Спасибо вам, от всего сердца 🤎<br>Ваше лицо и ваши искренние слова помогают тому, кто ещё сомневается, почувствовать, что этой работе можно доверять, и сделать свой первый вдох.</p>
+
+      <div class="q">
+        <label for="firstName">Имя <span class="req">обязательно</span></label>
+        <input type="text" id="firstName" placeholder="Мария" autocomplete="given-name">
+      </div>
+
+      <div class="q">
+        <label for="age">Возраст <span class="opt">· по желанию</span></label>
+        <input type="number" id="age" placeholder="34" min="14" max="120">
+      </div>
+
+      <div class="q">
+        <label for="email">Ваша почта <span class="opt">· остаётся приватной</span> <span class="req">обязательно</span></label>
+        <input type="email" id="email" placeholder="maria@…" autocomplete="email">
+      </div>
+
+      <div class="q">
+        <label for="experience">Как это было для вас? <span class="req">обязательно</span></label>
+        <textarea id="experience" placeholder="Что вы почувствовали, что изменилось, что вы унесли с собой…"></textarea>
+      </div>
+
+      <div class="q">
+        <label>Ваша оценка в звёздах <span class="req">обязательно</span></label>
+        <div class="stars" id="stars" role="radiogroup" aria-label="Оценка из пяти">
+          <span data-v="1" role="radio" aria-checked="false" aria-label="1 звезда">★</span>
+          <span data-v="2" role="radio" aria-checked="false" aria-label="2 звезды">★</span>
+          <span data-v="3" role="radio" aria-checked="false" aria-label="3 звезды">★</span>
+          <span data-v="4" role="radio" aria-checked="false" aria-label="4 звезды">★</span>
+          <span data-v="5" role="radio" aria-checked="false" aria-label="5 звёзд">★</span>
+        </div>
+      </div>
+
+      <div class="auth">Лицо и профиль, которые люди могут узнать, ценнее десяти анонимных отзывов. Если можете, добавьте и то и другое 🤎</div>
+
+      <div class="q" id="q-ig">
+        <label for="instagram">Ваш Instagram <span class="req">обязательно</span></label>
+        <input type="text" id="instagram" placeholder="@maria.breathes" autocomplete="off">
+        <label class="optout"><input type="checkbox" id="ig-optout"> Я бы предпочёл(а) не делиться своим Instagram</label>
+      </div>
+
+      <div class="q" id="q-photo">
+        <label>Ваше фото <span class="req">обязательно</span></label>
+
+        <!-- shown only once an Instagram handle is entered -->
+        <div id="ig-photo-option" style="display:none;background:rgba(138,140,110,.12);border:1px solid rgba(138,140,110,.4);border-radius:11px;padding:12px 14px;margin-bottom:13px">
+          <label class="optout" style="margin-top:0;color:var(--umber);align-items:flex-start">
+            <input type="checkbox" id="use-ig-photo" style="margin-top:2px">
+            <span><b>Проще всего: используйте фото из моего Instagram</b> (<b id="ig-photo-handle">@you</b>): фото профиля или любое из ленты, чтобы мне ничего не пришлось загружать.</span>
+          </label>
+        </div>
+
+        <div id="photo-upload-block">
+          <div class="upload" id="photo-drop">
+            <span id="photo-label">＋ добавить фото</span>
+            <input type="file" id="photo" accept="image/*">
+          </div>
+          <div class="or">или</div>
+          <input type="text" id="photoLink" placeholder="вставьте ссылку на фото">
+        </div>
+        <label class="optout"><input type="checkbox" id="photo-optout"> Я бы предпочёл(а) не делиться фото</label>
+      </div>
+
+      <div class="q">
+        <label for="videoLink">Короткий видеоотзыв <span class="opt">· по желанию</span></label>
+        <input type="text" id="videoLink" placeholder="вставьте ссылку: YouTube, Drive, Instagram…">
+        <p style="font-size:var(--fs-xs);color:var(--muted);margin:8px 0 0;line-height:1.5">Видео говорит так много. Проще всего вставить ссылку или просто отправить его мне в WhatsApp 🤎</p>
+      </div>
+
+      <div class="q">
+        <label for="private">Что я могла бы сделать лучше? <span class="opt">· только для меня, не публикуется</span></label>
+        <textarea id="private" placeholder="…" style="min-height:64px"></textarea>
+      </div>
+
+      <div class="appear" id="appear">Так вы будете выглядеть: <b id="appear-text">Мария, 34 · @maria.breathes</b></div>
+
+      <button type="submit" class="send" id="sendPublic">Отправить 🤎</button>
+      <div class="err" id="err"></div>
+      <p class="privacy">Отправляя отзыв, вы разрешаете мне использовать ваши слова, имя и возраст, фото или видео и ваш Instagram на моём сайте и в соцсетях. Ваша почта и заметка «что я могла бы сделать лучше» всегда остаются <b>приватными</b>, их вижу только я.</p>
+    </form>
+
+    <!-- ===================== PRIVATE path ===================== -->
+    <form id="privateForm" style="display:none" novalidate>
+      <button type="button" class="backlink" data-back>← назад</button>
+      <p class="intro" style="margin-top:-2px">Спасибо вам 🤎</p>
+      <p class="sub">Это останется только между нами, ничто из написанного здесь не публикуется. Ваши честные слова, подарок, они помогают мне держать это пространство ещё бережнее.</p>
+
+      <div class="q">
+        <label for="p-name">Ваше имя <span class="opt">· если хотите, чтобы я его знала</span></label>
+        <input type="text" id="p-name" placeholder="Мария" autocomplete="given-name">
+      </div>
+
+      <div class="q">
+        <label for="p-good">Что вы унесли с собой из нашего времени вместе?</label>
+        <textarea id="p-good" placeholder="Всё, что вы почувствовали, заметили или унесли с собой…"></textarea>
+      </div>
+
+      <div class="q">
+        <label for="p-better">Есть ли что-то, что я могла бы сделать бережнее или иначе для вас?</label>
+        <textarea id="p-better" placeholder="Будьте со мной честны, так я учусь лучше заботиться о вас 🤎"></textarea>
+      </div>
+
+      <button type="submit" class="send" id="sendPrivate">Отправить 🤎</button>
+      <div class="err" id="p-err"></div>
+      <p class="privacy">Только для моих глаз, нигде не публикуется. 🤎</p>
+    </form>
+
+    <!-- ===================== success ===================== -->
+    <div class="thanks" id="thanks">
+      <div class="tlogo">🤎</div>
+      <h2>Спасибо вам, от всего сердца.</h2>
+      <p id="thanks-text">Ваши слова дошли до меня в целости. Это значит больше, чем вы думаете.</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // ====== CONFIG ======
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbzI4fg9jKItTJCuDwXl0Ps2A4TJfGs5A73X-46P6TgCNxuwRKXpy_DpzHTkH_lNeHcYjA/exec";
+  const SUBMIT_TOKEN = "bwd_rv_8Kx2pQ7m"; // must match Code.gs
+  const MAX_PHOTO = 10 * 1024 * 1024;     // 10 MB
+  // Video is link-only: large clips can't fit through the free no-server upload path.
+
+  const $ = id => document.getElementById(id);
+  const honeypot = () => document.querySelector('input[name=company]').value;
+
+  // ====== gate navigation ======
+  $('goPublic').addEventListener('click', ()=>{ $('gate').style.display='none'; $('publicForm').style.display='block'; });
+  $('goPrivate').addEventListener('click', ()=>{ $('gate').style.display='none'; $('privateForm').style.display='block'; });
+  document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click', ()=>{
+    $('publicForm').style.display='none'; $('privateForm').style.display='none'; $('gate').style.display='block';
+  }));
+
+  // ====== stars ======
+  let rating = 0;
+  const starEls = [...document.querySelectorAll('#stars span')];
+  function paint(n){ starEls.forEach(s => s.classList.toggle('on', +s.dataset.v <= n)); }
+  starEls.forEach(s=>{
+    s.addEventListener('mouseenter', ()=>paint(+s.dataset.v));
+    s.addEventListener('click', ()=>{ rating = +s.dataset.v;
+      starEls.forEach(x=>x.setAttribute('aria-checked', x.dataset.v==rating)); paint(rating); });
+  });
+  $('stars').addEventListener('mouseleave', ()=>paint(rating));
+
+  // ====== opt-outs toggle required + dim ======
+  function wireOptout(boxId, qId, inputs){
+    const box=$(boxId), q=$(qId);
+    box.addEventListener('change', ()=>{
+      q.classList.toggle('muted-off', box.checked);
+      inputs.forEach(id=>{ const el=$(id); if(el){ el.disabled = box.checked; } });
+      updateAppear();
+    });
+  }
+  wireOptout('ig-optout','q-ig',['instagram']);
+  wireOptout('photo-optout','q-photo',['photo','photoLink']);
+
+  // ====== photo file label + size guard ======
+  $('photo').addEventListener('change', ()=>{
+    const f=$('photo').files[0], lab=$('photo-label'), drop=$('photo-drop');
+    if(!f){ lab.textContent='＋ добавить фото'; drop.classList.remove('has'); return; }
+    if(f.size > MAX_PHOTO){
+      setErr(`Это фото великовато (макс. ${Math.round(MAX_PHOTO/1024/1024)} МБ). Выберите поменьше или вставьте ссылку.`);
+      $('photo').value=''; lab.textContent='＋ добавить фото'; drop.classList.remove('has'); return;
+    }
+    setErr(''); lab.textContent='✓ '+f.name; drop.classList.add('has');
+  });
+
+  // ====== live "how you'll appear" ======
+  function updateAppear(){
+    const name=$('firstName').value.trim()||'Ваше имя';
+    const age=$('age').value.trim();
+    const igOut=$('ig-optout').checked;
+    const ig=$('instagram').value.trim().replace(/^@/,'');
+    let s=name; if(age) s+=', '+age; if(!igOut && ig) s+=' · @'+ig;
+    $('appear-text').textContent=s;
+  }
+  ['firstName','age','instagram'].forEach(id=>$(id).addEventListener('input', updateAppear));
+  updateAppear();
+
+  // ====== "use a photo from my Instagram", only shows once a handle is entered ======
+  function reflectIgPhoto(){
+    const useIg=$('use-ig-photo').checked;
+    $('photo-upload-block').style.opacity = useIg ? .45 : 1;
+    if(useIg){ const po=$('photo-optout'); if(po.checked){ po.checked=false; po.dispatchEvent(new Event('change')); } }
+  }
+  function updatePhotoOptions(){
+    const igOut=$('ig-optout').checked;
+    const ig=$('instagram').value.trim().replace(/^@/,'');
+    const show=!!ig && !igOut;
+    $('ig-photo-option').style.display = show ? '' : 'none';
+    if(show){ $('ig-photo-handle').textContent='@'+ig; }
+    const useIg=$('use-ig-photo');
+    if(!show && useIg.checked){ useIg.checked=false; reflectIgPhoto(); }
+  }
+  $('use-ig-photo').addEventListener('change', ()=>{ reflectIgPhoto(); setErr(''); });
+  $('instagram').addEventListener('input', updatePhotoOptions);
+  $('ig-optout').addEventListener('change', updatePhotoOptions);
+  $('photo-optout').addEventListener('change', e=>{ if(e.target.checked){ const u=$('use-ig-photo'); if(u.checked){ u.checked=false; reflectIgPhoto(); } } });
+  updatePhotoOptions();
+
+  // ====== helpers ======
+  function setErr(m){ $('err').textContent = m||''; }
+  function readAsDataURL(file){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=rej; r.readAsDataURL(file); }); }
+  async function send(payload, btn, formId, thanksMsg){
+    btn.disabled=true; const old=btn.textContent; btn.textContent='Отправка…';
+    try{
+      payload.token=SUBMIT_TOKEN; payload.company=honeypot(); payload.page=location.href;
+      await fetch(ENDPOINT, { method:'POST', mode:'no-cors', body: JSON.stringify(payload) });
+      $(formId).style.display='none';
+      if(thanksMsg) $('thanks-text').textContent=thanksMsg;
+      $('thanks').style.display='block';
+      window.scrollTo({top:0,behavior:'smooth'});
+    }catch(err){
+      btn.disabled=false; btn.textContent=old;
+      throw err;
+    }
+  }
+
+  // ====== PUBLIC submit ======
+  $('publicForm').addEventListener('submit', async e=>{
+    e.preventDefault(); setErr('');
+    if(honeypot()) return;
+    const v = id => $(id).value.trim();
+    const igOut=$('ig-optout').checked, photoOut=$('photo-optout').checked;
+
+    if(!v('firstName')) return setErr('Пожалуйста, укажите ваше имя.');
+    if(!v('email') || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v('email'))) return setErr('Пожалуйста, укажите действующую почту.');
+    if(!v('experience')) return setErr('Пожалуйста, напишите несколько слов о вашем опыте.');
+    if(!rating) return setErr('Пожалуйста, поставьте оценку звёздами.');
+    if(!igOut && !v('instagram')) return setErr('Пожалуйста, укажите ваш Instagram или отметьте «Я бы предпочёл(а) не делиться».');
+    const photoFile=$('photo').files[0];
+    const useIgPhoto = !igOut && !!v('instagram') && $('use-ig-photo').checked;
+    if(!photoOut && !useIgPhoto && !photoFile && !v('photoLink')) return setErr('Пожалуйста, добавьте фото, используйте фото из Instagram или отметьте «Я бы предпочёл(а) не делиться фото».');
+
+    const payload = {
+      path:'public', consent:true,
+      firstName:v('firstName'), age:v('age'), email:v('email'),
+      experience:v('experience'), stars:rating,
+      instagram: igOut ? '' : v('instagram').replace(/^@/,''),
+      igOptOut:igOut, photoOptOut:photoOut, useIgPhoto:useIgPhoto,
+      photoLink:v('photoLink'), videoLink:v('videoLink'),
+      privateFeedback:v('private'),
+      appear:$('appear-text').textContent
+    };
+    if(!photoOut && !useIgPhoto && photoFile){
+      payload.photo = { name:photoFile.name, mimeType:photoFile.type, data: await readAsDataURL(photoFile) };
+    }
+    try{ await send(payload, $('sendPublic'), 'publicForm', 'Ваши слова дошли до меня в целости. Спасибо, так эта работа находит путь к следующему человеку, которому она нужна. 🤎'); }
+    catch(_){ setErr('Что-то пошло не так при отправке. Попробуйте ещё раз или просто отправьте мне ваши слова напрямую.'); }
+  });
+
+  // ====== PRIVATE submit ======
+  $('privateForm').addEventListener('submit', async e=>{
+    e.preventDefault(); $('p-err').textContent='';
+    if(honeypot()) return;
+    const good=$('p-good').value.trim(), better=$('p-better').value.trim();
+    if(!good && !better){ $('p-err').textContent='Пожалуйста, напишите пару слов в любом из полей 🤎'; return; }
+    const payload = {
+      path:'private', consent:false,
+      firstName:$('p-name').value.trim(),
+      experience: good,
+      privateFeedback: better
+    };
+    try{ await send(payload, $('sendPrivate'), 'privateForm', 'Спасибо, ваши честные слова дошли до меня, и только до меня. Они правда помогают. 🤎'); }
+    catch(_){ $('p-err').textContent='Что-то пошло не так при отправке. Попробуйте ещё раз.'; }
+  });
+</script>
+</body>
+</html>
