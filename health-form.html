@@ -91,23 +91,13 @@
     .footnote{font-size:var(--fs-2xs);color:var(--muted);text-align:center;margin:16px 0 0;line-height:1.5}
   </style>
 </head>
-<body
-  data-fb-key="health-form"
-  data-fb-page="Pre-session health form, Breathe with Diana"
-  data-fb-email="d.blaecker@gmail.com"
-  data-fb-noun="question">
+<body>
 <div class="card">
   <div class="top"></div>
   <div class="inner">
 
     <img class="logo" src="img/logo-site.svg" alt="Breathe with Diana">
 
-    <!-- ===== draft banner, Diana only, not part of the client copy ===== -->
-    <!-- STRIP-BEFORE-LAUNCH -->
-    <div class="draft">
-      <b>This is a draft for you, Diana 🤎</b><br>
-      Read it as a client would. The <b>Yes / No</b> buttons show how it will feel to fill in. Tap the <b>♥</b> beside any question you love, and use the <b>Send feedback</b> box (bottom right) to add a question, change wording, or tell me what to drop. Tapping <b>Send to Diana</b> now saves a real, private test row so we can check the plumbing works, but this page is not yet shared with real clients.
-    </div>
 
     <!-- ===== gentle intro ===== -->
     <p class="intro">Before we breathe together 🤎</p>
@@ -121,8 +111,7 @@
     <div class="q" data-id="q-conditions" data-name="Health conditions checklist" data-group="Body">
       <div class="q-top">
         <div class="q-text">Do you currently have any of the following? <span class="q-help">Please check any that apply.</span></div>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-conditions" data-name="Health conditions checklist" data-group="Body" aria-label="mark this question">♥</button>
+
       </div>
       <div class="checklist">
         <label class="chk"><input type="checkbox" class="cond"><span>Heart disease, previous heart attack, stroke, or aneurysm</span></label>
@@ -136,77 +125,64 @@
         <label class="chk"><input type="checkbox" class="cond"><span>Severe mental health condition (such as psychosis, schizophrenia, bipolar disorder, or severe PTSD)</span></label>
         <label class="chk chk-none"><input type="checkbox" id="cond-none"><span>None of the above</span></label>
       </div>
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-conditions" placeholder="Diana's note on this question…">
+
     </div>
 
     <div class="q" data-id="q-conditions-detail" data-name="Tell me more about checked conditions" data-group="Body">
       <div class="q-top">
         <label class="fld" for="conditions-detail" style="margin-bottom:0">If you checked any of the above, please tell me more <span class="opt">· optional</span></label>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-conditions-detail" data-name="Tell me more about checked conditions" data-group="Body" aria-label="mark this question">♥</button>
+
       </div>
       <textarea id="conditions-detail" placeholder="Whatever feels relevant…" style="margin-top:8px"></textarea>
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-conditions-detail" placeholder="Diana's note on this question…">
+
     </div>
 
     <div class="q" data-id="q-meds-breathing" data-name="Medication affecting breathing or emotional state" data-group="Body">
       <div class="q-top">
         <div class="q-text">Are you currently taking any medication that may affect your breathing or emotional state?</div>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-meds-breathing" data-name="Medication affecting breathing or emotional state" data-group="Body" aria-label="mark this question">♥</button>
+
       </div>
       <div class="yn"><button type="button" class="yn-yes">Yes</button><button type="button" class="yn-no">No</button></div>
       <input type="text" class="if-yes" id="meds-breathing-detail" placeholder="If yes, please list…">
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-meds-breathing" placeholder="Diana's note on this question…">
+
     </div>
 
     <div class="q" data-id="q-pregnant" data-name="Pregnancy" data-group="Body">
       <div class="q-top">
         <div class="q-text">Are you pregnant?</div>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-pregnant" data-name="Pregnancy" data-group="Body" aria-label="mark this question">♥</button>
+
       </div>
       <div class="yn"><button type="button" class="yn-no">No</button><button type="button" class="yn-yes">Yes</button></div>
       <input type="text" class="if-yes" id="pregnant-weeks" placeholder="If yes, how many weeks?">
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-pregnant" placeholder="Diana's note on this question…">
+
     </div>
 
     <div class="q" data-id="q-allergies" data-name="Allergies or sensitivities" data-group="Body">
       <div class="q-top">
         <div class="q-text">Do you have any allergies or sensitivities? <span class="q-help">e.g. essential oils, scents</span></div>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-allergies" data-name="Allergies or sensitivities" data-group="Body" aria-label="mark this question">♥</button>
+
       </div>
       <div class="yn"><button type="button" class="yn-no">No</button><button type="button" class="yn-yes">Yes</button></div>
       <input type="text" class="if-yes" id="allergies-detail" placeholder="If yes, please specify…">
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-allergies" placeholder="Diana's note on this question…">
+
     </div>
 
     <div class="q" data-id="q-bones" data-name="Osteoporosis or fragile bones" data-group="Body">
       <div class="q-top">
         <div class="q-text">Do you have osteoporosis or fragile bones?</div>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-bones" data-name="Osteoporosis or fragile bones" data-group="Body" aria-label="mark this question">♥</button>
+
       </div>
       <div class="yn"><button type="button" class="yn-yes">Yes</button><button type="button" class="yn-no">No</button></div>
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-bones" placeholder="Diana's note on this question…">
+
     </div>
 
     <div class="q" data-id="q-faint" data-name="Fainting or dizziness" data-group="Body">
       <div class="q-top">
         <div class="q-text">Do you faint easily, or feel dizzy or light-headed often?</div>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-faint" data-name="Fainting or dizziness" data-group="Body" aria-label="mark this question">♥</button>
+
       </div>
       <div class="yn"><button type="button" class="yn-yes">Yes</button><button type="button" class="yn-no">No</button></div>
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-faint" placeholder="Diana's note on this question…">
+
     </div>
 
     <!-- ===== Section: heart and mind ===== -->
@@ -216,24 +192,20 @@
     <div class="q" data-id="q-mental-support" data-name="Currently receiving mental or emotional support" data-group="Mind">
       <div class="q-top">
         <div class="q-text">Are you currently receiving treatment or support for your mental or emotional wellbeing?</div>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-mental-support" data-name="Currently receiving mental or emotional support" data-group="Mind" aria-label="mark this question">♥</button>
+
       </div>
       <div class="yn"><button type="button" class="yn-yes">Yes</button><button type="button" class="yn-no">No</button></div>
       <textarea class="if-yes" id="mental-support-detail" placeholder="If yes, please briefly explain…" style="min-height:64px"></textarea>
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-mental-support" placeholder="Diana's note on this question…">
+
     </div>
 
     <div class="q" data-id="q-trauma" data-name="Severe anxiety, panic, recent trauma" data-group="Mind">
       <div class="q-top">
         <div class="q-text">Are you living with severe anxiety or panic attacks, or moving through a recent trauma?</div>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-trauma" data-name="Severe anxiety, panic, recent trauma" data-group="Mind" aria-label="mark this question">♥</button>
+
       </div>
       <div class="yn"><button type="button" class="yn-yes">Yes</button><button type="button" class="yn-no">No</button></div>
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-trauma" placeholder="Diana's note on this question…">
+
     </div>
 
     <!-- ===== Section: right now ===== -->
@@ -243,12 +215,10 @@
     <div class="q" data-id="q-substances" data-name="Alcohol or recreational substances today" data-group="Today">
       <div class="q-top">
         <div class="q-text">Have you had any alcohol or recreational substances today?<span class="q-help">It is best to arrive clear and unhurried, and to eat only lightly beforehand.</span></div>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-substances" data-name="Alcohol or recreational substances today" data-group="Today" aria-label="mark this question">♥</button>
+
       </div>
       <div class="yn"><button type="button" class="yn-yes">Yes</button><button type="button" class="yn-no">No</button></div>
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-substances" placeholder="Diana's note on this question…">
+
     </div>
 
     <!-- ===== free text ===== -->
@@ -257,12 +227,10 @@
       <div class="q-top">
         <label class="fld" for="anything">Is there anything else, in your body or your life right now, that you would like me to know? <span class="opt">· optional</span>
           <span class="q-help" style="font-weight:400">Anything that feels tender or relevant. This is just between us.</span></label>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-freetext" data-name="Anything else you'd like me to know" data-group="Open" aria-label="mark this question">♥</button>
+
       </div>
       <textarea id="anything" placeholder="Whatever you'd like to share…"></textarea>
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-freetext" placeholder="Diana's note on this question…">
+
     </div>
 
     <!-- ===== name + date ===== -->
@@ -279,8 +247,7 @@
     <div class="q" data-id="q-consent" data-name="Consent and acknowledgement line" data-group="Consent">
       <div class="q-top" style="margin-bottom:8px">
         <div class="q-text" style="font-weight:500">A gentle acknowledgement</div>
-        <!-- STRIP-BEFORE-LAUNCH -->
-        <button type="button" class="fav-btn" data-id="q-consent" data-name="Consent and acknowledgement line" data-group="Consent" aria-label="mark this question">♥</button>
+
       </div>
       <div class="consent">
         <label>
@@ -288,8 +255,7 @@
           <span>I have answered as honestly as I can. I understand that breathwork is not a substitute for medical or psychological care, and that Diana is not a medical professional. If anything I have shared would benefit from a closer look, I am happy to have a gentle chat with Diana before we begin. I am choosing to take part of my own free will.</span>
         </label>
       </div>
-      <!-- STRIP-BEFORE-LAUNCH -->
-      <input type="text" class="fav-note" data-id="q-consent" placeholder="Diana's note on this wording…">
+
     </div>
 
     <input type="text" name="company" id="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
@@ -335,7 +301,7 @@
   function checkedConditions(){
     return Array.from(document.querySelectorAll('.cond'))
       .filter(function(c){ return c.checked; })
-      .map(function(c){ return c.nextElementSibling.textContent; });
+      .map(function(c){ return c.nextElementSibling.dataset.en || c.nextElementSibling.textContent; });
   }
 
   document.getElementById('sendBtn').addEventListener('click', async function(){
@@ -383,7 +349,7 @@
     }
   });
 </script>
-<!-- STRIP-BEFORE-LAUNCH -->
-<script src="feedback.js?v=4"></script>
+
+</script>
 </body>
 </html>
