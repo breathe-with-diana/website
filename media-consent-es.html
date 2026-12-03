@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Breathe with Diana, compartir tus fotos y videos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{background:var(--bone);color:var(--umber);font-family:var(--sans);font-weight:400;
+      line-height:1.6;-webkit-font-smoothing:antialiased;padding:30px 18px 90px}
+    .card{background:#fff;border:1px solid var(--hairline);border-radius:20px;
+      box-shadow:0 22px 54px -34px rgba(91,70,54,.55);overflow:hidden;max-width:480px;margin:0 auto}
+    .top{height:7px;background:linear-gradient(90deg,var(--terracotta-deep),var(--umber))}
+    .inner{padding:30px 28px 34px}
+    .logo{display:block;width:188px;max-width:62%;height:auto;margin:0 0 20px}
+
+    /* draft banner, for Diana's review only */
+    .draft{background:rgba(138,140,110,.14);border:1px solid rgba(138,140,110,.4);border-radius:12px;
+      padding:13px 15px;font-size:var(--fs-xs);line-height:1.55;color:var(--umber);margin:0 0 24px}
+    .draft b{font-weight:600}
+
+    .intro{font-family:var(--serif);font-size:var(--fs-xl);line-height:1.24;color:var(--umber);margin:0 0 12px;font-weight:500}
+    .sub{font-size:var(--fs-base);color:var(--muted);margin:0 0 16px;line-height:1.55}
+    .reassure{background:rgba(201,123,90,.1);border:1px solid rgba(201,123,90,.28);border-radius:12px;
+      padding:13px 15px;font-size:var(--fs-sm);line-height:1.55;color:var(--umber);margin:0 0 28px}
+
+    .sectionhead{font-family:var(--serif);font-size:var(--fs-md);font-weight:600;color:var(--umber);
+      margin:30px 0 4px;padding-top:18px;border-top:1px solid var(--hairline)}
+    .sectionhead:first-of-type{border-top:none;padding-top:0;margin-top:8px}
+    .sectionsub{font-size:var(--fs-xs);color:var(--muted);margin:0 0 16px;line-height:1.5}
+
+    /* a question row */
+    .q{margin:0 0 16px}
+    .q-text{font-size:var(--fs-sm);color:var(--umber);line-height:1.45}
+    .q-help{display:block;font-size:var(--fs-xs);color:var(--muted);margin-top:3px;line-height:1.45}
+    .yn{display:flex;gap:8px;margin-top:10px}
+    .yn button{flex:1;border-radius:999px;padding:9px;font-family:var(--sans);font-size:var(--fs-sm);
+      font-weight:500;cursor:pointer;border:1px solid var(--umber);background:none;color:var(--umber);
+      transition:background .15s,color .15s,transform .05s}
+    .yn button:active{transform:translateY(1px)}
+    /* same convergence as health-form.html: Yes/No here are neutral consent choices too
+       (share vs don't share), so both selected-states share one neutral hue (umber) */
+    .yn button.sel-yes,.yn button.sel-no{background:var(--umber);border-color:var(--umber);color:var(--bone)}
+
+    label.fld{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--umber);margin-bottom:7px}
+    .fld .opt{font-weight:400;color:var(--muted);font-size:var(--fs-2xs)}
+    input[type=text]{width:100%;border:1px solid var(--hairline);border-radius:9px;background:#FCFAF5;
+      padding:11px 13px;font-family:var(--sans);font-size:var(--fs-sm);color:var(--umber);outline:none;transition:border-color .15s,background .15s}
+    textarea{width:100%;border:1px solid var(--hairline);border-radius:9px;background:#FCFAF5;
+      padding:11px 13px;font-family:var(--sans);font-size:var(--fs-sm);color:var(--umber);outline:none;
+      resize:vertical;min-height:84px;transition:border-color .15s,background .15s}
+    input:focus,textarea:focus{border-color:var(--terracotta);background:#fff}
+    input::placeholder,textarea::placeholder{color:rgba(91,70,54,.38)}
+
+    .consent{background:rgba(212,162,76,.12);border:1px solid rgba(212,162,76,.34);border-radius:12px;
+      padding:15px 16px;font-size:var(--fs-sm);line-height:1.55;color:var(--umber);margin:8px 0 8px}
+    .consent label{display:flex;align-items:flex-start;gap:9px;cursor:pointer}
+    .consent input{width:16px;height:16px;margin-top:2px;accent-color:var(--terracotta);flex-shrink:0}
+
+    /* same AA fix as the other two forms: terracotta-deep fill clears contrast for a bone label */
+    .send{margin-top:18px;width:100%;background:var(--terracotta-deep);color:var(--bone);border:none;cursor:pointer;
+      border-radius:999px;padding:15px;font-family:var(--sans);font-size:var(--fs-base);font-weight:500;
+      transition:background .15s,transform .05s}
+    .send:hover{background:#7A4A36}
+    .send:active{transform:translateY(1px)}
+    .footnote{font-size:var(--fs-2xs);color:var(--muted);text-align:center;margin:16px 0 0;line-height:1.5}
+    .err{color:var(--error);font-size:var(--fs-xs);text-align:center;margin:14px 0 0;min-height:1px}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="top"></div>
+  <div class="inner">
+
+    <img class="logo" src="img/logo-site.svg" alt="Breathe with Diana">
+
+
+    <!-- ===== gentle intro ===== -->
+    <p class="intro">¿Puedo compartir tu momento? 🤎</p>
+    <p class="sub">Me encantaría compartir algunas fotos o videos de nuestro tiempo juntos, para que otras personas puedan sentir cómo se ve y cómo se vive la respiración consciente, y encuentren su propio camino hacia ella. Antes de compartir algo en lo que aparezcas, quiero tu bendición. Este pequeño formulario es la forma de darla, y es completamente tu elección.</p>
+    <div class="reassure">Tú siempre tienes el control. Puedes decir que sí a algunas cosas y que no a otras, y puedes cambiar de opinión en cualquier momento, incluso mucho después. Solo escríbeme y retiraré todo lo que aún esté en mis manos. 🤎</div>
+
+    <!-- ===== Section: who you are ===== -->
+    <div class="sectionhead">Quién eres</div>
+    <p class="sectionsub">Para saber de quién es esta bendición y cómo contactarte si alguna vez quieres cambiarla.</p>
+
+    <div class="q">
+      <label class="fld" for="name">Tu nombre completo</label>
+      <input type="text" id="name" placeholder="María García">
+    </div>
+    <div class="q">
+      <label class="fld" for="contact">Correo o teléfono <span class="opt">· para poder contactarte</span></label>
+      <input type="text" id="contact" placeholder="maria@correo.com  o  +34 …">
+    </div>
+    <div class="q">
+      <label class="fld" for="when">¿De qué sesión, sesión de fotos o taller se trata? <span class="opt">· opcional</span></label>
+      <input type="text" id="when" placeholder="p. ej. nuestra sesión del 12 de julio, o la sesión de fotos en el estudio">
+    </div>
+
+    <!-- ===== Section: where ===== -->
+    <div class="sectionhead">Dónde puedo compartir</div>
+    <p class="sectionsub">Esto puede incluir mi sitio web, redes sociales y materiales impresos.</p>
+
+    <div class="q" data-id="q-may-share">
+      <div class="q-text">¿Puedo compartir fotos o videos en los que aparezcas en estos lugares?</div>
+      <div class="yn"><button type="button" class="yn-yes">Sí</button><button type="button" class="yn-no">No</button></div>
+    </div>
+
+    <!-- ===== Section: your name ===== -->
+    <div class="sectionhead">Tu nombre con ello</div>
+    <p class="sectionsub">Si también compartes conmigo palabras o una historia, ¿puedo usar tu nombre junto a ellas?</p>
+
+    <div class="q" data-id="q-may-use-name">
+      <div class="q-text">Sí, puedes usar mi nombre de pila</div>
+      <div class="yn"><button type="button" class="yn-yes">Sí</button><button type="button" class="yn-no">No</button></div>
+    </div>
+
+    <div class="q" data-id="q-anonymous">
+      <div class="q-text">Prefiero permanecer en el anonimato<span class="q-help">Sin nombre, solo la imagen o las palabras.</span></div>
+      <div class="yn"><button type="button" class="yn-yes">Sí</button><button type="button" class="yn-no">No</button></div>
+    </div>
+
+    <!-- ===== free text ===== -->
+    <div class="sectionhead">Algo más</div>
+    <div class="q">
+      <label class="fld" for="anything">¿Hay algo que quieras que tenga en cuenta, o algún límite que te parezca adecuado? <span class="opt">· opcional</span>
+        <span class="q-help" style="font-weight:400">Por ejemplo, una foto que prefieres que no use, o una forma en la que te gustaría aparecer.</span></label>
+      <textarea id="anything" placeholder="Lo que quieras compartir…"></textarea>
+    </div>
+
+    <!-- ===== the agreement ===== -->
+    <div class="sectionhead">Tu bendición</div>
+    <div class="q">
+      <div class="q-text" style="font-weight:500;margin-bottom:8px">Un sí cálido</div>
+      <div class="consent">
+        <label>
+          <input type="checkbox" id="consent">
+          <span>Doy permiso a Diana, de Breathe with Diana, para usar fotos y videos en los que aparezco, en los lugares que he elegido arriba. Entiendo que pueden editarse con cuidado y compartirse en línea. Lo comparto libremente y no espero ningún pago. Sé que puedo cambiar de opinión en cualquier momento, y que Diana retirará lo que aún esté bajo su control tan pronto como pueda.</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ===== signature + date ===== -->
+    <div class="q">
+      <label class="fld" for="signature">Tu firma <span class="opt">· escribe tu nombre completo</span></label>
+      <input type="text" id="signature" placeholder="María García">
+    </div>
+    <div class="q">
+      <label class="fld" for="date">Fecha de hoy</label>
+      <input type="text" id="date" placeholder="p. ej. 12 de julio de 2026">
+    </div>
+
+    <!-- honeypot, hidden from people, filled in by bots -->
+    <input type="text" name="company" id="company" tabindex="-1" autocomplete="off"
+           aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+    <p class="err" id="err" role="alert"></p>
+    <button type="button" class="send" id="sendBtn">Enviar a Diana 🤎</button>
+    <p class="footnote" id="sendFootnote">Tu respuesta llega directamente a Diana y a nadie más.</p>
+
+  </div>
+</div>
+
+<script>
+  // ====== CONFIG ======
+  // Replace with the Apps Script /exec URL once
+  // _build/consent-and-reset-intake/deploy.md is done.
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbzaKGDw-U9Un0ArJl_nXJHDhVXaeSgP1dzPC9F5ui2fzEjdCob3Hc7x1fDFA8DU1cY/exec";
+  const SUBMIT_TOKEN = "bwd_mc_4Rt8mJ2w"; // must match Code.gs TOKEN_CONSENT
+
+  // Yes/No toggle. Also records which one is selected, on the .yn container itself,
+  // so the submit handler can read it back (yn.dataset.value).
+  document.querySelectorAll('.yn').forEach(function(yn){
+    var yes = yn.querySelector('.yn-yes'), no = yn.querySelector('.yn-no');
+    yes.addEventListener('click', function(){ yes.classList.add('sel-yes'); no.classList.remove('sel-no'); yn.dataset.value='yes'; setErr(''); });
+    no.addEventListener('click', function(){ no.classList.add('sel-no'); yes.classList.remove('sel-yes'); yn.dataset.value='no'; setErr(''); });
+  });
+
+  // ====== submit ======
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function ynVal(qid){ var yn = document.querySelector('.q[data-id="'+qid+'"] .yn'); return yn ? (yn.dataset.value || '') : ''; }
+  function setErr(m){ document.getElementById('err').textContent = m || ''; }
+
+  document.getElementById('sendBtn').addEventListener('click', async function(){
+    var btn = this;
+    setErr('');
+    if (document.getElementById('company').value) return; // honeypot, do nothing
+    if (!val('name')) return setErr('Por favor, añade tu nombre, para que Diana sepa de quién es esta bendición.');
+    var mayShare = ynVal('q-may-share');
+    if (!mayShare) return setErr('Por favor, responde sí o no a compartir fotos o videos.');
+    // A "no" is a real answer worth recording, so it must be submittable without
+    // ticking a box that reads as granting permission. Only a "yes" needs the box.
+    if (mayShare === 'yes' && !document.getElementById('consent').checked) {
+      return setErr('Por favor, marca la casilla de arriba para dar tu permiso.');
+    }
+    if (!val('signature')) return setErr('Por favor, escribe tu nombre completo como firma.');
+    if (ENDPOINT.indexOf('APPS_SCRIPT_URL') !== -1) return setErr('Este formulario aún no está conectado.');
+
+    var payload = {
+      form: 'media-consent',
+      name: val('name'),
+      contact: val('contact'),
+      when: val('when'),
+      mayShare: mayShare,
+      mayUseName: ynVal('q-may-use-name'),
+      anonymous: ynVal('q-anonymous'),
+      anythingElse: val('anything'),
+      consent: document.getElementById('consent').checked,
+      signature: val('signature'),
+      dateGiven: val('date'),
+      token: SUBMIT_TOKEN,
+      company: document.getElementById('company').value,
+      page: location.href
+    };
+
+    btn.disabled = true; var old = btn.textContent; btn.textContent = 'Enviando\u2026';
+    try {
+      await fetch(ENDPOINT, { method:'POST', mode:'no-cors', body: JSON.stringify(payload) });
+      btn.textContent = 'Enviado \ud83e\udd0e';
+      document.getElementById('sendFootnote').textContent = 'Gracias. Tu respuesta se ha guardado de forma privada; solo Diana puede verla. Puedes cambiar de opinión en cualquier momento, solo escríbele.';
+    } catch (err) {
+      btn.disabled = false; btn.textContent = old;
+      setErr('Algo salió mal al enviar. Inténtalo de nuevo en un momento.');
+    }
+  });
+</script>
+</body>
+</html>

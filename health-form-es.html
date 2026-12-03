@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Breathe with Diana, antes de respirar juntos</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{background:var(--bone);color:var(--umber);font-family:var(--sans);font-weight:400;
+      line-height:1.6;-webkit-font-smoothing:antialiased;padding:30px 18px 90px}
+    .card{background:#fff;border:1px solid var(--hairline);border-radius:20px;
+      box-shadow:0 22px 54px -34px rgba(91,70,54,.55);overflow:hidden;max-width:480px;margin:0 auto}
+    .top{height:7px;background:linear-gradient(90deg,var(--terracotta-deep),var(--umber))}
+    .inner{padding:30px 28px 34px}
+    .logo{display:block;width:188px;max-width:62%;height:auto;margin:0 0 20px}
+
+    /* draft banner, for Diana's review only */
+    .draft{background:rgba(138,140,110,.14);border:1px solid rgba(138,140,110,.4);border-radius:12px;
+      padding:13px 15px;font-size:var(--fs-xs);line-height:1.55;color:var(--umber);margin:0 0 24px}
+    .draft b{font-weight:600}
+
+    .intro{font-family:var(--serif);font-size:var(--fs-xl);line-height:1.24;color:var(--umber);margin:0 0 12px;font-weight:500}
+    .sub{font-size:var(--fs-base);color:var(--muted);margin:0 0 16px;line-height:1.55}
+    .reassure{background:rgba(201,123,90,.1);border:1px solid rgba(201,123,90,.28);border-radius:12px;
+      padding:13px 15px;font-size:var(--fs-sm);line-height:1.55;color:var(--umber);margin:0 0 28px}
+
+    .sectionhead{font-family:var(--serif);font-size:var(--fs-md);font-weight:600;color:var(--umber);
+      margin:30px 0 4px;padding-top:18px;border-top:1px solid var(--hairline)}
+    .sectionhead:first-of-type{border-top:none;padding-top:0;margin-top:8px}
+    .sectionsub{font-size:var(--fs-xs);color:var(--muted);margin:0 0 16px;line-height:1.5}
+
+    /* a question row */
+    .q{margin:0 0 16px}
+    .q-top{display:flex;align-items:flex-start;gap:10px}
+    .q-text{flex:1;font-size:var(--fs-sm);color:var(--umber);line-height:1.45}
+    .q-help{display:block;font-size:var(--fs-xs);color:var(--muted);margin-top:3px;line-height:1.45}
+    .yn{display:flex;gap:8px;margin-top:10px}
+    .yn button{flex:1;border-radius:999px;padding:9px;font-family:var(--sans);font-size:var(--fs-sm);
+      font-weight:500;cursor:pointer;border:1px solid var(--umber);background:none;color:var(--umber);
+      transition:background .15s,color .15s,transform .05s}
+    .yn button:active{transform:translateY(1px)}
+    /* Yes/No are neutral answer choices, not good/bad: both selected-states now share one
+       hue (umber) and differ only by which is currently picked, not by warm-vs-calm color */
+    .yn button.sel-yes,.yn button.sel-no{background:var(--umber);border-color:var(--umber);color:var(--bone)}
+
+    /* per-question heart, the feedback widget wires these for Diana */
+    .fav-btn{background:none;border:none;cursor:pointer;font-size:var(--fs-md);line-height:1;
+      color:rgba(91,70,54,.28);padding:2px 0 0;transition:transform .1s,color .15s;flex-shrink:0}
+    .fav-btn:hover{transform:scale(1.18)}
+    .fav-btn.on{color:var(--terracotta-deep)}
+    .fav-note{width:100%;box-sizing:border-box;font-family:var(--sans);font-size:var(--fs-xs);
+      border:1px solid rgba(91,70,54,.16);border-radius:8px;padding:6px 9px;margin-top:8px;
+      color:var(--umber);background:#FCFAF5}
+
+    label.fld{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--umber);margin-bottom:7px}
+    .fld .opt{font-weight:400;color:var(--muted);font-size:var(--fs-2xs)}
+
+    /* checklist question, tick-any-that-apply */
+    .checklist{margin-top:10px;display:flex;flex-direction:column;gap:9px}
+    .chk{display:flex;align-items:flex-start;gap:9px;font-size:var(--fs-sm);color:var(--umber);line-height:1.4;cursor:pointer}
+    .chk input{width:16px;height:16px;margin-top:1px;accent-color:var(--terracotta);flex-shrink:0}
+    .chk-none{padding-top:8px;margin-top:2px;border-top:1px solid var(--hairline);font-weight:500}
+    .if-yes{margin-top:10px}
+    input[type=text]{width:100%;border:1px solid var(--hairline);border-radius:9px;background:#FCFAF5;
+      padding:11px 13px;font-family:var(--sans);font-size:var(--fs-sm);color:var(--umber);outline:none;transition:border-color .15s,background .15s}
+    textarea{width:100%;border:1px solid var(--hairline);border-radius:9px;background:#FCFAF5;
+      padding:11px 13px;font-family:var(--sans);font-size:var(--fs-sm);color:var(--umber);outline:none;
+      resize:vertical;min-height:84px;transition:border-color .15s,background .15s}
+    input:focus,textarea:focus{border-color:var(--terracotta);background:#fff}
+    input::placeholder,textarea::placeholder{color:rgba(91,70,54,.38)}
+
+    .consent{background:rgba(212,162,76,.12);border:1px solid rgba(212,162,76,.34);border-radius:12px;
+      padding:15px 16px;font-size:var(--fs-sm);line-height:1.55;color:var(--umber);margin:8px 0 8px}
+    .consent label{display:flex;align-items:flex-start;gap:9px;cursor:pointer}
+    .consent input{width:16px;height:16px;margin-top:2px;accent-color:var(--terracotta);flex-shrink:0}
+
+    /* same AA fix as review.html: white/bone label on terracotta fails ~3.25:1, terracotta-deep clears it */
+    .send{margin-top:18px;width:100%;background:var(--terracotta-deep);color:var(--bone);border:none;cursor:pointer;
+      border-radius:999px;padding:15px;font-family:var(--sans);font-size:var(--fs-base);font-weight:500;
+      transition:background .15s,transform .05s}
+    .send:hover{background:#7A4A36}
+    .send:active{transform:translateY(1px)}
+    .send:disabled{opacity:.7;cursor:default}
+    .err{color:var(--error);font-size:var(--fs-xs);text-align:center;margin:10px 0 0;min-height:1px}
+    .footnote{font-size:var(--fs-2xs);color:var(--muted);text-align:center;margin:16px 0 0;line-height:1.5}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="top"></div>
+  <div class="inner">
+
+    <img class="logo" src="img/logo-site.svg" alt="Breathe with Diana">
+
+
+    <!-- ===== gentle intro ===== -->
+    <p class="intro">Antes de respirar juntos 🤎</p>
+    <p class="sub">La respiración consciente es poderosa, y es segura y apta para la mayoría de las personas. Solo hay unas pocas condiciones en las que este tipo de respiración profunda no es ideal o pide un cuidado extra. Para poder sostener el espacio con seguridad para ti, tómate un momento tranquilo para responder.</p>
+    <div class="reassure">No hay respuestas incorrectas, y casi nada de lo que aparece aquí significa que no puedas respirar conmigo. Si surge algo, simplemente hablaremos un momento antes, para que yo pueda adaptar la sesión y cuidarte. 🤎</div>
+
+    <!-- ===== Section: your body ===== -->
+    <div class="sectionhead">Algunas cosas sobre tu cuerpo</div>
+    <p class="sectionsub">Marca lo que corresponda. Si no estás segura o seguro, mejor márcalo y lo hablamos.</p>
+
+    <div class="q" data-id="q-conditions" data-name="Health conditions checklist" data-group="Body">
+      <div class="q-top">
+        <div class="q-text">¿Tienes actualmente alguna de las siguientes? <span class="q-help">Marca todas las que correspondan.</span></div>
+
+      </div>
+      <div class="checklist">
+        <label class="chk"><input type="checkbox" class="cond"><span data-en="Heart disease, previous heart attack, stroke, or aneurysm">Enfermedad cardíaca, infarto previo, derrame cerebral o aneurisma</span></label>
+        <label class="chk"><input type="checkbox" class="cond"><span data-en="High blood pressure">Presión arterial alta</span></label>
+        <label class="chk"><input type="checkbox" class="cond"><span data-en="Epilepsy or seizures">Epilepsia o convulsiones</span></label>
+        <label class="chk"><input type="checkbox" class="cond"><span data-en="Asthma or other significant breathing condition">Asma u otra afección respiratoria importante</span></label>
+        <label class="chk"><input type="checkbox" class="cond"><span data-en="Detached retina or glaucoma">Desprendimiento de retina o glaucoma</span></label>
+        <label class="chk"><input type="checkbox" class="cond"><span data-en="Uncontrolled thyroid condition">Problema de tiroides no controlado</span></label>
+        <label class="chk"><input type="checkbox" class="cond"><span data-en="Diabetes">Diabetes</span></label>
+        <label class="chk"><input type="checkbox" class="cond"><span data-en="Recent surgery or significant injury (last 6 months)">Cirugía reciente o lesión importante (últimos 6 meses)</span></label>
+        <label class="chk"><input type="checkbox" class="cond"><span data-en="Severe mental health condition (such as psychosis, schizophrenia, bipolar disorder, or severe PTSD)">Condición grave de salud mental (como psicosis, esquizofrenia, trastorno bipolar o TEPT grave)</span></label>
+        <label class="chk chk-none"><input type="checkbox" id="cond-none"><span>Ninguna de las anteriores</span></label>
+      </div>
+
+    </div>
+
+    <div class="q" data-id="q-conditions-detail" data-name="Tell me more about checked conditions" data-group="Body">
+      <div class="q-top">
+        <label class="fld" for="conditions-detail" style="margin-bottom:0">Si marcaste alguna de las anteriores, cuéntame más <span class="opt">· opcional</span></label>
+
+      </div>
+      <textarea id="conditions-detail" placeholder="Lo que te parezca relevante…" style="margin-top:8px"></textarea>
+
+    </div>
+
+    <div class="q" data-id="q-meds-breathing" data-name="Medication affecting breathing or emotional state" data-group="Body">
+      <div class="q-top">
+        <div class="q-text">¿Tomas actualmente algún medicamento que pueda afectar tu respiración o tu estado emocional?</div>
+
+      </div>
+      <div class="yn"><button type="button" class="yn-yes">Sí</button><button type="button" class="yn-no">No</button></div>
+      <input type="text" class="if-yes" id="meds-breathing-detail" placeholder="Si es así, indica cuáles…">
+
+    </div>
+
+    <div class="q" data-id="q-pregnant" data-name="Pregnancy" data-group="Body">
+      <div class="q-top">
+        <div class="q-text">¿Estás embarazada?</div>
+
+      </div>
+      <div class="yn"><button type="button" class="yn-no">No</button><button type="button" class="yn-yes">Sí</button></div>
+      <input type="text" class="if-yes" id="pregnant-weeks" placeholder="Si es así, ¿de cuántas semanas?">
+
+    </div>
+
+    <div class="q" data-id="q-allergies" data-name="Allergies or sensitivities" data-group="Body">
+      <div class="q-top">
+        <div class="q-text">¿Tienes alguna alergia o sensibilidad? <span class="q-help">por ejemplo, aceites esenciales, aromas</span></div>
+
+      </div>
+      <div class="yn"><button type="button" class="yn-no">No</button><button type="button" class="yn-yes">Sí</button></div>
+      <input type="text" class="if-yes" id="allergies-detail" placeholder="Si es así, especifica…">
+
+    </div>
+
+    <div class="q" data-id="q-bones" data-name="Osteoporosis or fragile bones" data-group="Body">
+      <div class="q-top">
+        <div class="q-text">¿Tienes osteoporosis o huesos frágiles?</div>
+
+      </div>
+      <div class="yn"><button type="button" class="yn-yes">Sí</button><button type="button" class="yn-no">No</button></div>
+
+    </div>
+
+    <div class="q" data-id="q-faint" data-name="Fainting or dizziness" data-group="Body">
+      <div class="q-top">
+        <div class="q-text">¿Te desmayas con facilidad, o te sientes mareada o mareado con frecuencia?</div>
+
+      </div>
+      <div class="yn"><button type="button" class="yn-yes">Sí</button><button type="button" class="yn-no">No</button></div>
+
+    </div>
+
+    <!-- ===== Section: heart and mind ===== -->
+    <div class="sectionhead">Algunas cosas sobre tu corazón y tu mente</div>
+    <p class="sectionsub">La respiración consciente puede despertar emociones profundas. Esto me ayuda a acompañarte con más delicadeza.</p>
+
+    <div class="q" data-id="q-mental-support" data-name="Currently receiving mental or emotional support" data-group="Mind">
+      <div class="q-top">
+        <div class="q-text">¿Recibes actualmente tratamiento o apoyo para tu bienestar mental o emocional?</div>
+
+      </div>
+      <div class="yn"><button type="button" class="yn-yes">Sí</button><button type="button" class="yn-no">No</button></div>
+      <textarea class="if-yes" id="mental-support-detail" placeholder="Si es así, explícalo brevemente…" style="min-height:64px"></textarea>
+
+    </div>
+
+    <div class="q" data-id="q-trauma" data-name="Severe anxiety, panic, recent trauma" data-group="Mind">
+      <div class="q-top">
+        <div class="q-text">¿Vives con ansiedad severa o ataques de pánico, o estás atravesando un trauma reciente?</div>
+
+      </div>
+      <div class="yn"><button type="button" class="yn-yes">Sí</button><button type="button" class="yn-no">No</button></div>
+
+    </div>
+
+    <!-- ===== Section: right now ===== -->
+    <div class="sectionhead">Solo por hoy</div>
+    <p class="sectionsub">Un par de cosas suaves sobre el día de nuestra sesión.</p>
+
+    <div class="q" data-id="q-substances" data-name="Alcohol or recreational substances today" data-group="Today">
+      <div class="q-top">
+        <div class="q-text">¿Has consumido hoy alcohol o sustancias recreativas?<span class="q-help">Lo mejor es llegar con la mente clara y sin prisa, y comer solo algo ligero antes.</span></div>
+
+      </div>
+      <div class="yn"><button type="button" class="yn-yes">Sí</button><button type="button" class="yn-no">No</button></div>
+
+    </div>
+
+    <!-- ===== free text ===== -->
+    <div class="sectionhead">Algo más</div>
+    <div class="q" data-id="q-freetext" data-name="Algo más you'd like me to know" data-group="Open">
+      <div class="q-top">
+        <label class="fld" for="anything">¿Hay algo más, en tu cuerpo o en tu vida ahora mismo, que quieras que sepa? <span class="opt">· opcional</span>
+          <span class="q-help" style="font-weight:400">Cualquier cosa delicada o relevante. Esto queda solo entre nosotras.</span></label>
+
+      </div>
+      <textarea id="anything" placeholder="Lo que quieras compartir…"></textarea>
+
+    </div>
+
+    <!-- ===== name + date ===== -->
+    <div class="q">
+      <label class="fld" for="name">Tu nombre</label>
+      <input type="text" id="name" placeholder="María">
+    </div>
+    <div class="q">
+      <label class="fld" for="date">Fecha de nuestra sesión <span class="opt">· opcional</span></label>
+      <input type="text" id="date" placeholder="p. ej. 12 de julio">
+    </div>
+
+    <!-- ===== consent / acknowledgement ===== -->
+    <div class="q" data-id="q-consent" data-name="Consent and acknowledgement line" data-group="Consent">
+      <div class="q-top" style="margin-bottom:8px">
+        <div class="q-text" style="font-weight:500">Un reconocimiento amable</div>
+
+      </div>
+      <div class="consent">
+        <label>
+          <input type="checkbox" id="consent">
+          <span>He respondido con la mayor sinceridad posible. Entiendo que la respiración consciente no sustituye la atención médica o psicológica, y que Diana no es profesional de la salud. Si algo de lo que he compartido merece una mirada más atenta, con gusto hablaré con Diana antes de empezar. Elijo participar por mi propia voluntad.</span>
+        </label>
+      </div>
+
+    </div>
+
+    <input type="text" name="company" id="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">
+
+    <button type="button" class="send" id="sendBtn">Enviar a Diana 🤎</button>
+    <p class="err" id="err"></p>
+    <p class="footnote" id="sendFootnote">Tus respuestas se guardan de forma privada; solo Diana puede verlas.</p>
+
+  </div>
+</div>
+
+<script>
+  // ====== CONFIG ======
+  // Replace with the Apps Script /exec URL once _build/health-intake/deploy.md is done.
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbzqwe_Cx6ubIPSLV9xO_1utJjvZ0ePGcubKFOf3NcCsnBEM511yONU_ISXMjdmbXSk/exec";
+  const SUBMIT_TOKEN = "bwd_hf_7Ln3vPq9"; // must match Code.gs
+
+  // Yes/No toggle. Also records which one is selected, on the .yn container itself,
+  // so the submit handler can read it back (yn.dataset.value).
+  document.querySelectorAll('.yn').forEach(function(yn){
+    var yes = yn.querySelector('.yn-yes'), no = yn.querySelector('.yn-no');
+    yes.addEventListener('click', function(){ yes.classList.add('sel-yes'); no.classList.remove('sel-no'); yn.dataset.value='yes'; });
+    no.addEventListener('click', function(){ no.classList.add('sel-no'); yes.classList.remove('sel-yes'); yn.dataset.value='no'; });
+  });
+
+  // Checklist "None of the above" clears the other conditions, and vice versa
+  (function(){
+    var none = document.getElementById('cond-none');
+    var conds = document.querySelectorAll('.cond');
+    if(!none) return;
+    none.addEventListener('change', function(){
+      if(none.checked){ conds.forEach(function(c){ c.checked = false; }); }
+    });
+    conds.forEach(function(c){
+      c.addEventListener('change', function(){ if(c.checked) none.checked = false; });
+    });
+  })();
+
+  // ====== submit ======
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function ynVal(qid){ var yn = document.querySelector('.q[data-id="'+qid+'"] .yn'); return yn ? (yn.dataset.value || '') : ''; }
+  function setErr(m){ document.getElementById('err').textContent = m || ''; }
+  function checkedConditions(){
+    return Array.from(document.querySelectorAll('.cond'))
+      .filter(function(c){ return c.checked; })
+      .map(function(c){ return c.nextElementSibling.dataset.en || c.nextElementSibling.textContent; });
+  }
+
+  document.getElementById('sendBtn').addEventListener('click', async function(){
+    var btn = this;
+    setErr('');
+    if (val('name') === '' && document.getElementById('company').value) return; // honeypot, do nothing
+    if (!val('name')) return setErr('Por favor, añade tu nombre para que Diana sepa de quién son estas respuestas.');
+    if (!document.getElementById('consent').checked) return setErr('Por favor, marca la casilla de reconocimiento antes de enviar.');
+    if (ENDPOINT.indexOf('APPS_SCRIPT_URL') !== -1) return setErr('Este formulario aún no está conectado.');
+
+    var noneChecked = document.getElementById('cond-none').checked;
+    var conds = checkedConditions();
+    var payload = {
+      name: val('name'),
+      sessionDate: val('date'),
+      conditions: conds.length ? conds.join('; ') : (noneChecked ? 'None of the above' : ''),
+      conditionsDetail: val('conditions-detail'),
+      medsBreathing: ynVal('q-meds-breathing'),
+      medsBreathingDetail: val('meds-breathing-detail'),
+      mentalSupport: ynVal('q-mental-support'),
+      mentalSupportDetail: val('mental-support-detail'),
+      anxietyTrauma: ynVal('q-trauma'),
+      bones: ynVal('q-bones'),
+      faint: ynVal('q-faint'),
+      pregnant: ynVal('q-pregnant'),
+      pregnantWeeks: val('pregnant-weeks'),
+      allergies: ynVal('q-allergies'),
+      allergiesDetail: val('allergies-detail'),
+      substances: ynVal('q-substances'),
+      anythingElse: val('anything'),
+      consent: document.getElementById('consent').checked,
+      token: SUBMIT_TOKEN,
+      company: document.getElementById('company').value,
+      page: location.href
+    };
+
+    btn.disabled = true; var old = btn.textContent; btn.textContent = 'Enviando…';
+    try {
+      await fetch(ENDPOINT, { method:'POST', mode:'no-cors', body: JSON.stringify(payload) });
+      btn.textContent = 'Enviado 🤎';
+      document.getElementById('sendFootnote').textContent = 'Gracias. Tus respuestas se han guardado de forma privada; solo Diana puede verlas. Se pondrá en contacto antes de tu sesión si algo requiere hablar un momento.';
+    } catch (err) {
+      btn.disabled = false; btn.textContent = old;
+      setErr('Algo salió mal al enviar. Inténtalo de nuevo en un momento.');
+    }
+  });
+</script>
+
+</script>
+</body>
+</html>

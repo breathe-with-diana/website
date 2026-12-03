@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Breathe with Diana, публикация ваших фото и видео</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="tokens.css">
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0}
+    body{background:var(--bone);color:var(--umber);font-family:var(--sans);font-weight:400;
+      line-height:1.6;-webkit-font-smoothing:antialiased;padding:30px 18px 90px}
+    .card{background:#fff;border:1px solid var(--hairline);border-radius:20px;
+      box-shadow:0 22px 54px -34px rgba(91,70,54,.55);overflow:hidden;max-width:480px;margin:0 auto}
+    .top{height:7px;background:linear-gradient(90deg,var(--terracotta-deep),var(--umber))}
+    .inner{padding:30px 28px 34px}
+    .logo{display:block;width:188px;max-width:62%;height:auto;margin:0 0 20px}
+
+    /* draft banner, for Diana's review only */
+    .draft{background:rgba(138,140,110,.14);border:1px solid rgba(138,140,110,.4);border-radius:12px;
+      padding:13px 15px;font-size:var(--fs-xs);line-height:1.55;color:var(--umber);margin:0 0 24px}
+    .draft b{font-weight:600}
+
+    .intro{font-family:var(--serif);font-size:var(--fs-xl);line-height:1.24;color:var(--umber);margin:0 0 12px;font-weight:500}
+    .sub{font-size:var(--fs-base);color:var(--muted);margin:0 0 16px;line-height:1.55}
+    .reassure{background:rgba(201,123,90,.1);border:1px solid rgba(201,123,90,.28);border-radius:12px;
+      padding:13px 15px;font-size:var(--fs-sm);line-height:1.55;color:var(--umber);margin:0 0 28px}
+
+    .sectionhead{font-family:var(--serif);font-size:var(--fs-md);font-weight:600;color:var(--umber);
+      margin:30px 0 4px;padding-top:18px;border-top:1px solid var(--hairline)}
+    .sectionhead:first-of-type{border-top:none;padding-top:0;margin-top:8px}
+    .sectionsub{font-size:var(--fs-xs);color:var(--muted);margin:0 0 16px;line-height:1.5}
+
+    /* a question row */
+    .q{margin:0 0 16px}
+    .q-text{font-size:var(--fs-sm);color:var(--umber);line-height:1.45}
+    .q-help{display:block;font-size:var(--fs-xs);color:var(--muted);margin-top:3px;line-height:1.45}
+    .yn{display:flex;gap:8px;margin-top:10px}
+    .yn button{flex:1;border-radius:999px;padding:9px;font-family:var(--sans);font-size:var(--fs-sm);
+      font-weight:500;cursor:pointer;border:1px solid var(--umber);background:none;color:var(--umber);
+      transition:background .15s,color .15s,transform .05s}
+    .yn button:active{transform:translateY(1px)}
+    /* same convergence as health-form.html: Yes/No here are neutral consent choices too
+       (share vs don't share), so both selected-states share one neutral hue (umber) */
+    .yn button.sel-yes,.yn button.sel-no{background:var(--umber);border-color:var(--umber);color:var(--bone)}
+
+    label.fld{display:block;font-size:var(--fs-sm);font-weight:500;color:var(--umber);margin-bottom:7px}
+    .fld .opt{font-weight:400;color:var(--muted);font-size:var(--fs-2xs)}
+    input[type=text]{width:100%;border:1px solid var(--hairline);border-radius:9px;background:#FCFAF5;
+      padding:11px 13px;font-family:var(--sans);font-size:var(--fs-sm);color:var(--umber);outline:none;transition:border-color .15s,background .15s}
+    textarea{width:100%;border:1px solid var(--hairline);border-radius:9px;background:#FCFAF5;
+      padding:11px 13px;font-family:var(--sans);font-size:var(--fs-sm);color:var(--umber);outline:none;
+      resize:vertical;min-height:84px;transition:border-color .15s,background .15s}
+    input:focus,textarea:focus{border-color:var(--terracotta);background:#fff}
+    input::placeholder,textarea::placeholder{color:rgba(91,70,54,.38)}
+
+    .consent{background:rgba(212,162,76,.12);border:1px solid rgba(212,162,76,.34);border-radius:12px;
+      padding:15px 16px;font-size:var(--fs-sm);line-height:1.55;color:var(--umber);margin:8px 0 8px}
+    .consent label{display:flex;align-items:flex-start;gap:9px;cursor:pointer}
+    .consent input{width:16px;height:16px;margin-top:2px;accent-color:var(--terracotta);flex-shrink:0}
+
+    /* same AA fix as the other two forms: terracotta-deep fill clears contrast for a bone label */
+    .send{margin-top:18px;width:100%;background:var(--terracotta-deep);color:var(--bone);border:none;cursor:pointer;
+      border-radius:999px;padding:15px;font-family:var(--sans);font-size:var(--fs-base);font-weight:500;
+      transition:background .15s,transform .05s}
+    .send:hover{background:#7A4A36}
+    .send:active{transform:translateY(1px)}
+    .footnote{font-size:var(--fs-2xs);color:var(--muted);text-align:center;margin:16px 0 0;line-height:1.5}
+    .err{color:var(--error);font-size:var(--fs-xs);text-align:center;margin:14px 0 0;min-height:1px}
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="top"></div>
+  <div class="inner">
+
+    <img class="logo" src="img/logo-site.svg" alt="Breathe with Diana">
+
+
+    <!-- ===== gentle intro ===== -->
+    <p class="intro">Можно ли мне поделиться вашим моментом? 🤎</p>
+    <p class="sub">Мне бы очень хотелось поделиться несколькими фото или видео из нашего времени вместе, чтобы другие могли почувствовать, как выглядит и ощущается дыхательная практика, и найти свой путь к ней. Прежде чем публиковать что-либо с вами, я хотела бы получить ваше согласие. Эта небольшая форма: способ его дать, и это целиком ваш выбор.</p>
+    <div class="reassure">Решаете всегда вы. Вы можете сказать «да» одному и «нет» другому и передумать в любой момент, даже спустя долгое время. Просто напишите мне, и я уберу всё, что ещё в моих руках. 🤎</div>
+
+    <!-- ===== Section: who you are ===== -->
+    <div class="sectionhead">Кто вы</div>
+    <p class="sectionsub">Чтобы я знала, чьё это согласие и как с вами связаться, если вы захотите что-то изменить.</p>
+
+    <div class="q">
+      <label class="fld" for="name">Ваше полное имя</label>
+      <input type="text" id="name" placeholder="Мария Иванова">
+    </div>
+    <div class="q">
+      <label class="fld" for="contact">Почта или телефон <span class="opt">· чтобы я могла с вами связаться</span></label>
+      <input type="text" id="contact" placeholder="maria@email.com  или  +7 …">
+    </div>
+    <div class="q">
+      <label class="fld" for="when">О какой сессии, съёмке или воркшопе идёт речь? <span class="opt">· по желанию</span></label>
+      <input type="text" id="when" placeholder="например, наша сессия 12 июля или студийная съёмка">
+    </div>
+
+    <!-- ===== Section: where ===== -->
+    <div class="sectionhead">Где я могу публиковать</div>
+    <p class="sectionsub">Это может быть мой сайт, соцсети и печатные материалы.</p>
+
+    <div class="q" data-id="q-may-share">
+      <div class="q-text">Могу ли я публиковать фото или видео с вами в этих местах?</div>
+      <div class="yn"><button type="button" class="yn-yes">Да</button><button type="button" class="yn-no">Нет</button></div>
+    </div>
+
+    <!-- ===== Section: your name ===== -->
+    <div class="sectionhead">Ваше имя рядом</div>
+    <p class="sectionsub">Если вы также поделитесь со мной словами или историей, могу ли я указать рядом ваше имя?</p>
+
+    <div class="q" data-id="q-may-use-name">
+      <div class="q-text">Да, вы можете использовать моё имя</div>
+      <div class="yn"><button type="button" class="yn-yes">Да</button><button type="button" class="yn-no">Нет</button></div>
+    </div>
+
+    <div class="q" data-id="q-anonymous">
+      <div class="q-text">Я бы предпочёл(а) остаться анонимной<span class="q-help">Без имени, только изображение или слова.</span></div>
+      <div class="yn"><button type="button" class="yn-yes">Да</button><button type="button" class="yn-no">Нет</button></div>
+    </div>
+
+    <!-- ===== free text ===== -->
+    <div class="sectionhead">Что-то ещё</div>
+    <div class="q">
+      <label class="fld" for="anything">Есть ли что-то, что мне стоит учесть, или граница, которая для вас важна? <span class="opt">· по желанию</span>
+        <span class="q-help" style="font-weight:400">Например, фото, которое вы не хотели бы, чтобы я использовала, или то, как вы хотели бы быть показаны.</span></label>
+      <textarea id="anything" placeholder="Всё, чем хотите поделиться…"></textarea>
+    </div>
+
+    <!-- ===== the agreement ===== -->
+    <div class="sectionhead">Ваше согласие</div>
+    <div class="q">
+      <div class="q-text" style="font-weight:500;margin-bottom:8px">Тёплое «да»</div>
+      <div class="consent">
+        <label>
+          <input type="checkbox" id="consent">
+          <span>Я даю Диане (Breathe with Diana) разрешение использовать фото и видео со мной в тех местах, которые я выбрал(а) выше. Я понимаю, что они могут быть аккуратно отредактированы и опубликованы в интернете. Я делаю это добровольно и не жду оплаты. Я знаю, что могу передумать в любой момент, и Диана удалит всё, что ещё находится в её распоряжении, как только сможет.</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- ===== signature + date ===== -->
+    <div class="q">
+      <label class="fld" for="signature">Ваша подпись <span class="opt">· введите ваше полное имя</span></label>
+      <input type="text" id="signature" placeholder="Мария Иванова">
+    </div>
+    <div class="q">
+      <label class="fld" for="date">Сегодняшняя дата</label>
+      <input type="text" id="date" placeholder="например, 12 июля 2026">
+    </div>
+
+    <!-- honeypot, hidden from people, filled in by bots -->
+    <input type="text" name="company" id="company" tabindex="-1" autocomplete="off"
+           aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+
+    <p class="err" id="err" role="alert"></p>
+    <button type="button" class="send" id="sendBtn">Отправить Диане 🤎</button>
+    <p class="footnote" id="sendFootnote">Ваш ответ уходит напрямую Диане и больше никому.</p>
+
+  </div>
+</div>
+
+<script>
+  // ====== CONFIG ======
+  // Replace with the Apps Script /exec URL once
+  // _build/consent-and-reset-intake/deploy.md is done.
+  const ENDPOINT = "https://script.google.com/macros/s/AKfycbzaKGDw-U9Un0ArJl_nXJHDhVXaeSgP1dzPC9F5ui2fzEjdCob3Hc7x1fDFA8DU1cY/exec";
+  const SUBMIT_TOKEN = "bwd_mc_4Rt8mJ2w"; // must match Code.gs TOKEN_CONSENT
+
+  // Yes/No toggle. Also records which one is selected, on the .yn container itself,
+  // so the submit handler can read it back (yn.dataset.value).
+  document.querySelectorAll('.yn').forEach(function(yn){
+    var yes = yn.querySelector('.yn-yes'), no = yn.querySelector('.yn-no');
+    yes.addEventListener('click', function(){ yes.classList.add('sel-yes'); no.classList.remove('sel-no'); yn.dataset.value='yes'; setErr(''); });
+    no.addEventListener('click', function(){ no.classList.add('sel-no'); yes.classList.remove('sel-yes'); yn.dataset.value='no'; setErr(''); });
+  });
+
+  // ====== submit ======
+  function val(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+  function ynVal(qid){ var yn = document.querySelector('.q[data-id="'+qid+'"] .yn'); return yn ? (yn.dataset.value || '') : ''; }
+  function setErr(m){ document.getElementById('err').textContent = m || ''; }
+
+  document.getElementById('sendBtn').addEventListener('click', async function(){
+    var btn = this;
+    setErr('');
+    if (document.getElementById('company').value) return; // honeypot, do nothing
+    if (!val('name')) return setErr('Пожалуйста, укажите ваше имя, чтобы Диана знала, чьё это согласие.');
+    var mayShare = ynVal('q-may-share');
+    if (!mayShare) return setErr('Пожалуйста, ответьте «да» или «нет» на вопрос о публикации фото или видео.');
+    // A "no" is a real answer worth recording, so it must be submittable without
+    // ticking a box that reads as granting permission. Only a "yes" needs the box.
+    if (mayShare === 'yes' && !document.getElementById('consent').checked) {
+      return setErr('Пожалуйста, отметьте поле выше, чтобы дать своё разрешение.');
+    }
+    if (!val('signature')) return setErr('Пожалуйста, введите ваше полное имя в качестве подписи.');
+    if (ENDPOINT.indexOf('APPS_SCRIPT_URL') !== -1) return setErr('Эта форма пока не подключена.');
+
+    var payload = {
+      form: 'media-consent',
+      name: val('name'),
+      contact: val('contact'),
+      when: val('when'),
+      mayShare: mayShare,
+      mayUseName: ynVal('q-may-use-name'),
+      anonymous: ynVal('q-anonymous'),
+      anythingElse: val('anything'),
+      consent: document.getElementById('consent').checked,
+      signature: val('signature'),
+      dateGiven: val('date'),
+      token: SUBMIT_TOKEN,
+      company: document.getElementById('company').value,
+      page: location.href
+    };
+
+    btn.disabled = true; var old = btn.textContent; btn.textContent = 'Отправка\u2026';
+    try {
+      await fetch(ENDPOINT, { method:'POST', mode:'no-cors', body: JSON.stringify(payload) });
+      btn.textContent = 'Отправлено \ud83e\udd0e';
+      document.getElementById('sendFootnote').textContent = 'Спасибо. Ваш ответ сохранён приватно, его видит только Диана. Вы можете передумать в любой момент, просто напишите ей.';
+    } catch (err) {
+      btn.disabled = false; btn.textContent = old;
+      setErr('Что-то пошло не так при отправке. Попробуйте ещё раз через минуту.');
+    }
+  });
+</script>
+</body>
+</html>
